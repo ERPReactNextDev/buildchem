@@ -7,11 +7,10 @@ export default function AnnouncementBar() {
       <div className={styles.content}>
         <span className={styles.icon}>📢</span>
         <p className={styles.text}>
-          Temporary Office Suspension for the ASEAN Summit from{" "}
-          <span className={styles.badge}>Nov. 16–18, 2026</span>. Regular Office
-          Operations Will Resume on{" "}
-          <span className={styles.badge}>Thursday, November 19, 2026</span>.
-          Thank You.
+          All Buildchem Solutions branches will be closed on{" "}
+          <span className={styles.badge}>November 30,</span>Regular office operations will resume on{" "}
+          <span className={styles.badge}>Tuesday, December 1, 2026.</span>
+          Thank You
         </p>
       </div>
     </div>
