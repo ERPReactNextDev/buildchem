@@ -7,9 +7,9 @@ export default function AnnouncementBar() {
       <div className={styles.content}>
         <span className={styles.icon}>📢</span>
         <p className={styles.text}>
-          All Buildchem Solutions branches will be closed on{" "}
-          <span className={styles.badge}>November 30,</span>Regular office operations will resume on{" "}
-          <span className={styles.badge}>Tuesday, December 1, 2026.</span>
+          In observance of the Feast of the Immaculate Conception, our offices will be closed on
+          <span className={styles.badge}>December 8, 2026</span>Regular operations will resume on
+          <span className={styles.badge}>December 9, 2026</span>
           Thank You
         </p>
       </div>
