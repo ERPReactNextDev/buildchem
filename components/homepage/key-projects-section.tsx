@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useReducedMotion, Variants } from "framer-moti
 import { db } from "@/lib/firebase";
 import { collection, onSnapshot } from "firebase/firestore";
 import { cn } from "@/lib/utils";
-import { Image as ImageIcon, ArrowLeft, ArrowRight } from "lucide-react";
+import { ChevronRight, Image as ImageIcon } from "lucide-react";
 
 interface KeyProject {
   id: string;
@@ -50,47 +50,26 @@ const rowVariants: Variants = {
 };
 
 /* =========================
-   Arrow Icon (row affordance)
-========================= */
-
-function ArrowIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 20 20"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M4.5 15.5L15.5 4.5M15.5 4.5H6.5M15.5 4.5V13.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-/* =========================
    Skeleton loader
 ========================= */
 
 function KeyProjectsSkeleton() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start animate-pulse">
-      <div className="w-full aspect-[4/3] lg:aspect-[16/12] bg-gray-100" />
-      <div className="flex flex-col">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center animate-pulse">
+      <div className="w-full aspect-[4/3] bg-gray-100" />
+      <div className="flex flex-col gap-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
-            className="border-b border-gray-200 py-6 md:py-7 flex items-start gap-5 md:gap-6"
+            className={cn(
+              "p-5 md:p-6 flex items-start gap-4 border",
+              i === 0 ? "bg-blue-50 border-blue-200" : "border-transparent",
+            )}
           >
-            <div className="w-14 h-14 md:w-16 md:h-16 bg-gray-100 shrink-0" />
-            <div className="flex-1 space-y-3 pt-1.5">
-              <div className="h-6 bg-gray-100 w-2/3" />
-              {i === 0 && <div className="h-4 bg-gray-100 w-full max-w-md" />}
+            <div className="w-7 h-7 bg-gray-200 shrink-0" />
+            <div className="flex-1 space-y-3 pt-1">
+              <div className="h-5 bg-gray-100 w-2/3" />
+              {i === 0 && <div className="h-4 bg-gray-100 w-full" />}
             </div>
           </div>
         ))}
@@ -178,16 +157,16 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
           whileInView="visible"
           viewport={{ once: true }}
           variants={headerVariants}
-          className="flex flex-col gap-6 mb-16"
+          className="flex flex-col gap-4 max-w-[560px] mb-12"
         >
           <div className="flex items-center gap-3 px-4 py-2 border border-gray-300 w-fit">
             <div className="w-2.5 h-2.5 bg-[#004AAD]" />
             <span className="text-sm font-medium text-gray-600 tracking-wide">
-              Our Portfolio
+              Projects
             </span>
           </div>
 
-          <h2 className="text-balance text-gray-900 text-4xl md:text-5xl lg:text-6xl font-normal leading-[1.1] max-w-[700px] tracking-tight">
+          <h2 className="text-balance text-gray-900 text-4xl md:text-5xl font-normal leading-[1.1] tracking-tight">
             {"Key Projects"
               .split(" ")
               .map((word, i) => (
@@ -211,6 +190,10 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
                 </motion.span>
               ))}
           </h2>
+          <p className="text-balance text-gray-600 text-base leading-relaxed">
+            Explore landmark infrastructure projects built to deliver lasting
+            performance, reliability, and impact.
+          </p>
         </motion.div>
 
         {/* Body */}
@@ -222,96 +205,64 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
             <p>No projects to display yet.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-            {/* Left: sticky preview panel */}
-            <div className="lg:sticky lg:top-28">
-              <div className="relative w-full aspect-[4/3] lg:aspect-[16/12] overflow-hidden bg-[#0A0A0A] shadow-xl shadow-gray-200/60 ring-1 ring-gray-200/50">
-                <AnimatePresence mode="wait">
-                  {activeProject?.imageUrl ? (
-                    <motion.img
-                      key={activeProject.id}
-                      src={activeProject.imageUrl}
-                      alt={activeProject.title}
-                      initial={
-                        prefersReducedMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 1.04, filter: "brightness(0.9)" }
-                      }
-                      animate={{ opacity: 1, scale: 1, filter: "brightness(1)" }}
-                      exit={
-                        prefersReducedMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.98 }
-                      }
-                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-0 w-full h-full object-cover [filter:saturate(1.1)_contrast(1.05)]"
-                    />
-                  ) : (
-                    <motion.div
-                      key={activeProject?.id ?? "empty"}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.4 }}
-                      className="absolute inset-0 flex items-center justify-center text-gray-500 text-sm"
-                    >
-                      No preview available
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center min-h-[400px]">
+            {/* Left: project image */}
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-200">
+              <AnimatePresence mode="wait">
+                {activeProject?.imageUrl ? (
+                  <motion.img
+                    key={activeProject.id}
+                    src={activeProject.imageUrl}
+                    alt={activeProject.title}
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 1.05 }
+                    }
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={
+                      prefersReducedMotion
+                        ? { opacity: 0 }
+                        : { opacity: 0, scale: 0.98 }
+                    }
+                    transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <motion.div
+                    key={activeProject?.id ?? "empty"}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="absolute inset-0 flex items-center justify-center text-gray-500 text-sm"
+                  >
+                    No preview available
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-                {/* Caption overlay — always tells the viewer exactly which
-                    project the image belongs to, no need to look at the
-                    list on the right to figure it out. */}
-                <AnimatePresence mode="wait">
-                  {activeProject && (
-                    <motion.div
-                      key={`caption-${activeProject.id}`}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 8 }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute inset-x-0 bottom-0 p-5 md:p-6 bg-gradient-to-t from-black/80 via-black/40 to-transparent"
-                    >
-                      <span className="text-xs font-medium text-white/70 tabular-nums">
-                        {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                        {String(projects.length).padStart(2, "0")}
-                      </span>
-                      <h3 className="text-white text-lg md:text-xl font-medium tracking-tight mt-0.5">
-                        {activeProject.title}
-                      </h3>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
 
-              {/* Previous / Next — gives touch and keyboard users a way to
-                  step through projects without hunting the list, and
-                  doubles as the primary control on mobile where hover
-                  doesn't exist. */}
-              <div className="flex items-center justify-between mt-4">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="Previous project"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[48px] border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] focus-visible:ring-offset-2"
-                >
-                  <ArrowLeft className="w-4 h-4" />
-                  Previous
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="Next project"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[48px] bg-[#004AAD] text-white text-sm font-medium hover:bg-[#003a8a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] focus-visible:ring-offset-2"
-                >
-                  Next
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+              <div className="absolute bottom-4 left-4 right-4 h-1 flex gap-2">
+                {projects.map((project, index) => (
+                  <div
+                    key={project.id}
+                    className="h-full flex-1 overflow-hidden bg-white/50"
+                  >
+                    {index <= activeIndex && (
+                      <motion.div
+                        className="h-full bg-[#004AAD]"
+                        initial={false}
+                        animate={{ width: "100%" }}
+                        transition={{ duration: 0.25 }}
+                      />
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Right: interactive numbered list */}
+            {/* Right: interactive project list */}
             <motion.div
               ref={listRef}
               variants={listVariants}
@@ -319,7 +270,7 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}
               onKeyDown={handleListKeyDown}
-              className="flex flex-col"
+              className="flex flex-col gap-3 md:gap-4"
             >
               {projects.map((project, index) => {
                 const isActive = index === activeIndex;
@@ -333,86 +284,63 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
                     onFocus={() => setActiveIndex(index)}
                     onClick={() => setActiveIndex(index)}
                     aria-current={isActive}
-                    whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                    whileHover={prefersReducedMotion ? undefined : { x: 4 }}
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     className={cn(
-                      "group w-full text-left border-b border-gray-200 py-6 md:py-7 px-4 -mx-4 flex items-start gap-5 md:gap-6 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] focus-visible:ring-offset-2",
+                      "group relative w-full text-left p-5 md:p-6 border transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] focus-visible:ring-offset-2",
                       isActive
-                        ? "bg-[#004AAD]/[0.04] shadow-sm"
-                        : "hover:bg-gray-50/70",
+                        ? "bg-[#004AAD]/[0.06] border-[#004AAD]/25"
+                        : "bg-transparent border-transparent hover:bg-gray-50",
                     )}
                   >
-                    {/* Index number */}
-                    <span
-                      className={cn(
-                        "text-sm font-medium pt-1.5 tabular-nums transition-colors duration-300 shrink-0",
-                        isActive ? "text-[#004AAD]" : "text-gray-400",
-                      )}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    {/* Thumbnail — lets people visually match each title to
-                        its image at a glance, without needing to hover
-                        (important on mobile/touch where hover doesn't apply). */}
-                    <div
-                      className={cn(
-                        "relative shrink-0 w-14 h-14 md:w-16 md:h-16 overflow-hidden bg-gray-100 transition-opacity duration-300",
-                        isActive ? "opacity-100" : "opacity-60 group-hover:opacity-90",
-                      )}
-                    >
-                      {project.imageUrl ? (
-                        <img
-                          src={project.imageUrl}
-                          alt={project.title}
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center">
-                          <ImageIcon className="w-5 h-5 text-gray-400" />
-                        </div>
-                      )}
-                      {isActive && (
-                        <div className="absolute inset-0 ring-2 ring-inset ring-[#004AAD]" />
-                      )}
-                    </div>
-
-                    {/* Title + description */}
-                    <div className="flex-1 min-w-0 flex flex-col gap-2">
-                      <h4
+                    <div className="flex items-start gap-4">
+                      <span
                         className={cn(
-                          "text-2xl md:text-3xl font-medium tracking-tight transition-colors duration-300",
-                          isActive ? "text-gray-900" : "text-gray-400",
+                          "mt-1 w-7 h-7 flex items-center justify-center text-xs font-semibold tabular-nums shrink-0 transition-colors duration-300",
+                          isActive
+                            ? "bg-[#004AAD] text-white"
+                            : "bg-gray-200 text-gray-500",
                         )}
                       >
-                        {project.title}
-                      </h4>
-                      <AnimatePresence initial={false}>
-                        {isActive && (
-                          <motion.p
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                            className="text-gray-600 text-base leading-[1.7] overflow-hidden"
-                          >
-                            {project.description}
-                          </motion.p>
-                        )}
-                      </AnimatePresence>
-                    </div>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
 
-                    {/* Arrow */}
-                    <motion.div
-                      animate={{
-                        opacity: isActive ? 1 : 0,
-                        x: isActive ? 0 : -8,
-                      }}
-                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                      className="pt-1.5 shrink-0 text-[#004AAD]"
-                    >
-                      <ArrowIcon />
-                    </motion.div>
+                      <div className="flex-1 min-w-0 space-y-1">
+                        <h3
+                          className={cn(
+                            "text-lg md:text-xl font-medium leading-snug transition-colors duration-300",
+                            isActive ? "text-gray-900" : "text-gray-600",
+                          )}
+                        >
+                          {project.title}
+                        </h3>
+
+                        <AnimatePresence initial={false}>
+                          {isActive && (
+                            <motion.p
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.3 }}
+                              className="text-gray-600 text-base leading-relaxed overflow-hidden"
+                            >
+                              {project.description}
+                            </motion.p>
+                          )}
+                        </AnimatePresence>
+                      </div>
+
+                      <ChevronRight
+                        aria-hidden="true"
+                        className={cn(
+                          "mt-1 w-5 h-5 shrink-0 text-gray-400 transition-all duration-300",
+                          isActive
+                            ? "translate-x-0 opacity-100"
+                            : "-translate-x-2 opacity-0",
+                        )}
+                      />
+                    </div>
                   </motion.button>
                 );
               })}
