@@ -58,8 +58,7 @@ export function Footer() {
               Connect
             </h4>
             <p className="text-sm text-primary-foreground/70 leading-relaxed mb-3">
-              35B Primex Tower, EDSA, San Juan City,
-              <br />1554 Metro Manila
+              Block 14, Lot 1, 10th Street, Golden Mile Business Park, Brgy. Maduya, City of Carmona, Cavite
             </p>
             <p className="text-sm font-semibold text-primary-foreground mb-6">
               (046) 419-6240

@@ -23,7 +23,7 @@ const contactDetails = [
   {
     icon: <MapPin size={18} className="text-blue-600" />,
     label: "Address",
-    value: "35B Primex Tower, EDSA, San Juan City, 1554 Metro Manila",
+    value: "Block 14, Lot 1, 10th Street, Golden Mile Business Park, Brgy. Maduya, City of Carmona, Cavite",
   },
   {
     icon: <Phone size={18} className="text-blue-600" />,

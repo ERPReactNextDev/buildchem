@@ -80,17 +80,17 @@ function ArrowIcon() {
 function KeyProjectsSkeleton() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start animate-pulse">
-      <div className="w-full aspect-[4/3] lg:aspect-[16/12] rounded-2xl bg-gray-100" />
+      <div className="w-full aspect-[4/3] lg:aspect-[16/12] bg-gray-100" />
       <div className="flex flex-col">
         {Array.from({ length: 4 }).map((_, i) => (
           <div
             key={i}
             className="border-b border-gray-200 py-6 md:py-7 flex items-start gap-5 md:gap-6"
           >
-            <div className="w-14 h-14 md:w-16 md:h-16 rounded-lg bg-gray-100 shrink-0" />
+            <div className="w-14 h-14 md:w-16 md:h-16 bg-gray-100 shrink-0" />
             <div className="flex-1 space-y-3 pt-1.5">
-              <div className="h-6 bg-gray-100 rounded w-2/3" />
-              {i === 0 && <div className="h-4 bg-gray-100 rounded w-full max-w-md" />}
+              <div className="h-6 bg-gray-100 w-2/3" />
+              {i === 0 && <div className="h-4 bg-gray-100 w-full max-w-md" />}
             </div>
           </div>
         ))}
@@ -225,7 +225,7 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
             {/* Left: sticky preview panel */}
             <div className="lg:sticky lg:top-28">
-              <div className="relative w-full aspect-[4/3] lg:aspect-[16/12] rounded-2xl overflow-hidden bg-[#0A0A0A] shadow-xl shadow-gray-200/60 ring-1 ring-gray-200/50">
+              <div className="relative w-full aspect-[4/3] lg:aspect-[16/12] overflow-hidden bg-[#0A0A0A] shadow-xl shadow-gray-200/60 ring-1 ring-gray-200/50">
                 <AnimatePresence mode="wait">
                   {activeProject?.imageUrl ? (
                     <motion.img
@@ -294,7 +294,7 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
                   type="button"
                   onClick={goPrev}
                   aria-label="Previous project"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[48px] border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[48px] border border-gray-300 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] focus-visible:ring-offset-2"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   Previous
@@ -303,7 +303,7 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
                   type="button"
                   onClick={goNext}
                   aria-label="Next project"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[48px] bg-[#004AAD] text-white rounded-lg text-sm font-medium hover:bg-[#003a8a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] focus-visible:ring-offset-2"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[48px] bg-[#004AAD] text-white text-sm font-medium hover:bg-[#003a8a] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] focus-visible:ring-offset-2"
                 >
                   Next
                   <ArrowRight className="w-4 h-4" />
@@ -336,7 +336,7 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
                     whileHover={prefersReducedMotion ? undefined : { y: -2 }}
                     transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                     className={cn(
-                      "group w-full text-left border-b border-gray-200 py-6 md:py-7 px-4 -mx-4 rounded-lg flex items-start gap-5 md:gap-6 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] focus-visible:ring-offset-2",
+                      "group w-full text-left border-b border-gray-200 py-6 md:py-7 px-4 -mx-4 flex items-start gap-5 md:gap-6 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004AAD] focus-visible:ring-offset-2",
                       isActive
                         ? "bg-[#004AAD]/[0.04] shadow-sm"
                         : "hover:bg-gray-50/70",
@@ -357,7 +357,7 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
                         (important on mobile/touch where hover doesn't apply). */}
                     <div
                       className={cn(
-                        "relative shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-lg overflow-hidden bg-gray-100 transition-opacity duration-300",
+                        "relative shrink-0 w-14 h-14 md:w-16 md:h-16 overflow-hidden bg-gray-100 transition-opacity duration-300",
                         isActive ? "opacity-100" : "opacity-60 group-hover:opacity-90",
                       )}
                     >
@@ -373,7 +373,7 @@ export function KeyProjectsSection({ className }: KeyProjectsSectionProps) {
                         </div>
                       )}
                       {isActive && (
-                        <div className="absolute inset-0 ring-2 ring-inset ring-[#004AAD] rounded-lg" />
+                        <div className="absolute inset-0 ring-2 ring-inset ring-[#004AAD]" />
                       )}
                     </div>
 
