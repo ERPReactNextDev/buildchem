@@ -7,9 +7,9 @@ export default function AnnouncementBar() {
       <div className={styles.content}>
         <span className={styles.icon}>📢</span>
         <p className={styles.text}>
-          In observance of the Feast of the Immaculate Conception, our offices will be closed on
-          <span className={styles.badge}>December 8, 2026</span>Regular operations will resume on
-          <span className={styles.badge}>December 9, 2026</span>
+          In observance of Rizal Day, our offices will be closed on
+          <span className={styles.badge}>December 30, 2026</span>Regular operations will resume on
+          <span className={styles.badge}>Regular operations will resume on January 2, 2027</span>
           Thank You
         </p>
       </div>
