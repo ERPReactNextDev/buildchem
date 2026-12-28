@@ -20,8 +20,21 @@ export const metadata: Metadata = {
     "A leading provider of construction chemicals and building materials solutions.",
   generator: "v0.app",
   icons: {
-    icon: "/images/buildchem-logo-favicon.png",
-    apple: "/images/buildchem-logo-favicon.png",
+    icon: [
+      {
+        url: "/icon-light-32x32.png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icon-dark-32x32.png",
+        media: "(prefers-color-scheme: dark)",
+      },
+      {
+        url: "/icon.svg",
+        type: "image/svg+xml",
+      },
+    ],
+    apple: "/apple-icon.png",
   },
 };
 
